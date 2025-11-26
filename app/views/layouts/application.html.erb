@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html class="h-full">
   <head>
     <title><%= content_for(:title) || "Daily Punch" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,9 +22,154 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+  <body class="h-full bg-gray-950">
+    <div class="min-h-full">
+      <!-- Navigation Header -->
+      <nav class="bg-gray-900 border-b border-gray-800">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex h-16 items-center justify-between">
+            <!-- Logo and Brand -->
+            <div class="flex items-center">
+              <div class="shrink-0">
+                <svg class="h-8 w-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <h1 class="text-xl font-bold text-white">Daily Punch</h1>
+              </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="hidden md:block" data-controller="tabs">
+              <div class="ml-10 flex items-baseline space-x-4">
+                <%= link_to "Registro de Ponto",
+                    root_path,
+                    data: {
+                      turbo_frame: "main_content",
+                      turbo_action: "advance",
+                      tabs_target: "link",
+                      action: "click->tabs#navigate"
+                    },
+                    class: nav_link_class(root_path) %>
+
+                <%= link_to "Funcionários",
+                    employees_path,
+                    data: {
+                      turbo_frame: "main_content",
+                      turbo_action: "advance",
+                      tabs_target: "link",
+                      action: "click->tabs#navigate"
+                    },
+                    class: nav_link_class(employees_path) %>
+
+                <%= link_to "Meus Dados",
+                    profile_path,
+                    data: {
+                      turbo_frame: "main_content",
+                      turbo_action: "advance",
+                      tabs_target: "link",
+                      action: "click->tabs#navigate"
+                    },
+                    class: nav_link_class(profile_path) %>
+              </div>
+            </div>
+
+            <!-- User menu -->
+            <div class="flex items-center">
+              <span class="text-sm text-gray-400 mr-4">
+                <%= current_user.email %>
+                <% if current_user.is_admin? %>
+                  <span class="ml-2 inline-flex items-center rounded-md bg-green-900/50 px-2 py-1 text-xs font-medium text-green-400 ring-1 ring-inset ring-green-700">Admin</span>
+                <% end %>
+              </span>
+              <%= button_to "Sair",
+                  logout_path,
+                  method: :delete,
+                  class: "rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 transition" %>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="md:hidden border-t border-gray-800" data-controller="tabs">
+          <div class="space-y-1 px-2 pb-3 pt-2">
+            <%= link_to "Registro de Ponto",
+                root_path,
+                data: {
+                  turbo_frame: "main_content",
+                  turbo_action: "advance",
+                  tabs_target: "link",
+                  action: "click->tabs#navigate"
+                },
+                class: mobile_nav_link_class(root_path) %>
+
+            <%= link_to "Funcionários",
+                employees_path,
+                data: {
+                  turbo_frame: "main_content",
+                  turbo_action: "advance",
+                  tabs_target: "link",
+                  action: "click->tabs#navigate"
+                },
+                class: mobile_nav_link_class(employees_path) %>
+
+            <%= link_to "Meus Dados",
+                profile_path,
+                data: {
+                  turbo_frame: "main_content",
+                  turbo_action: "advance",
+                  tabs_target: "link",
+                  action: "click->tabs#navigate"
+                },
+                class: mobile_nav_link_class(profile_path) %>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Flash Messages -->
+      <% if flash[:notice] %>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-4">
+          <div class="rounded-md bg-green-900/50 border border-green-700 p-4">
+            <div class="flex">
+              <div class="shrink-0">
+                <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-green-300"><%= flash[:notice] %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <% if flash[:alert] %>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-4">
+          <div class="rounded-md bg-red-900/50 border border-red-700 p-4">
+            <div class="flex">
+              <div class="shrink-0">
+                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm text-red-300"><%= flash[:alert] %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Main Content with Turbo Frame -->
+      <main>
+        <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <%= turbo_frame_tag "main_content" do %>
+            <%= yield %>
+          <% end %>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

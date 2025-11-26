@@ -1,0 +1,52 @@
+<%= turbo_frame_tag "main_content" do %>
+  <div class="space-y-6">
+    <!-- Header -->
+    <div class="border-b border-gray-800 pb-5">
+      <h2 class="text-2xl font-bold text-white">Registro de Ponto</h2>
+      <p class="mt-2 text-sm text-gray-400">
+        Registre sua entrada e saída do trabalho
+      </p>
+    </div>
+
+    <!-- Ponto Card -->
+    <div class="bg-gray-900 border border-gray-800 rounded-lg shadow-xl p-8">
+      <div class="text-center space-y-6" data-controller="clock">
+        <!-- Clock Icon -->
+        <div class="flex justify-center">
+          <svg class="h-24 w-24 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+
+        <!-- Current Time -->
+        <div>
+          <p class="text-sm text-gray-400 mb-2">Horário Atual</p>
+          <p class="text-5xl font-bold text-white" data-clock-target="time">
+            <%= Time.current.strftime("%H:%M:%S") %>
+          </p>
+          <p class="text-sm text-gray-400 mt-2" data-clock-target="date">
+            <%= Time.current.strftime("%d/%m/%Y") %>
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+          <button class="px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition shadow-lg">
+            ⏱️ Registrar Entrada
+          </button>
+          <button class="px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition shadow-lg">
+            🚪 Registrar Saída
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Records -->
+    <div class="bg-gray-900 border border-gray-800 rounded-lg shadow-xl p-6">
+      <h3 class="text-lg font-semibold text-white mb-4">Registros de Hoje</h3>
+      <div class="text-center text-gray-400 py-8">
+        <p>Nenhum registro hoje</p>
+      </div>
+    </div>
+  </div>
+<% end %>
